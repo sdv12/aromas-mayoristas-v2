@@ -1,0 +1,401 @@
+@use '@/styles/mixins.scss' as *;
+
+.page {
+  min-height: calc(100vh - 80px);
+  background: var(--background);
+  padding: 3rem 1.5rem;
+
+  @include mobile {
+    padding: 2rem 1rem;
+  }
+}
+
+.container {
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 0 2rem;
+
+  @include mobile {
+    padding: 0 1rem;
+  }
+}
+
+// Header
+.header {
+  margin-bottom: 2rem;
+  text-align: center;
+
+  h1 {
+    font-size: 2.5rem;
+    font-weight: 800;
+    margin-bottom: 0.75rem;
+    color: var(--text-primary);
+    background: linear-gradient(135deg, var(--primary), var(--secondary));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+
+    @include mobile {
+      font-size: 2rem;
+    }
+  }
+
+  p {
+    font-size: 1.125rem;
+    color: var(--text-secondary);
+    max-width: 700px;
+    margin: 0 auto;
+    line-height: 1.6;
+
+    @include mobile {
+      font-size: 1rem;
+    }
+  }
+}
+
+// Alert
+.alert {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 1rem 1.5rem;
+  background: linear-gradient(135deg, rgba(var(--primary-rgb), 0.1), rgba(var(--secondary-rgb), 0.1));
+  border: 1px solid rgba(var(--primary-rgb), 0.2);
+  border-radius: var(--radius-lg);
+  margin-bottom: 2rem;
+
+  @include mobile {
+    flex-direction: column;
+    text-align: center;
+    padding: 1rem;
+  }
+
+  .alertIcon {
+    font-size: 1.5rem;
+    flex-shrink: 0;
+  }
+
+  p {
+    margin: 0;
+    color: var(--text-primary);
+    font-size: 0.95rem;
+
+    a {
+      color: var(--primary);
+      font-weight: 700;
+      text-decoration: underline;
+      transition: color var(--transition-fast);
+
+      &:hover {
+        color: var(--primary-dark);
+      }
+    }
+  }
+}
+
+// Filtros modernos
+.filters {
+  background: var(--card-bg);
+  padding: 2rem;
+  border-radius: var(--radius-xl);
+  box-shadow: var(--shadow-lg);
+  border: 1px solid var(--border-color);
+  margin-bottom: 3rem;
+
+  @include mobile {
+    padding: 1.5rem;
+    margin-bottom: 2rem;
+  }
+}
+
+// Buscador moderno y elegante
+.searchBox {
+  position: relative;
+  margin-bottom: 1.5rem;
+
+  @include mobile {
+    margin-bottom: 1.25rem;
+  }
+
+  .searchIcon {
+    position: absolute;
+    left: 1.5rem;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 1.5rem;
+    z-index: 1;
+    opacity: 0.4;
+    transition: opacity var(--transition-fast);
+  }
+
+  input {
+    width: 100%;
+    padding: 1.25rem 4rem 1.25rem 4rem;
+    border: 2px solid transparent;
+    border-radius: var(--radius-xl);
+    font-size: 1.125rem;
+    background: linear-gradient(135deg, var(--surface), var(--background));
+    color: var(--text-primary);
+    transition: all var(--transition-base);
+    font-weight: 500;
+    box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.05);
+
+    &:focus {
+      outline: none;
+      border-color: var(--primary);
+      background: var(--card-bg);
+      box-shadow: 
+        inset 0 2px 4px rgba(0, 0, 0, 0.05),
+        0 0 0 4px rgba(var(--primary-rgb), 0.1),
+        0 8px 16px rgba(var(--primary-rgb), 0.15);
+      transform: translateY(-2px);
+
+      ~ .searchIcon {
+        opacity: 0.8;
+        color: var(--primary);
+      }
+    }
+
+    &::placeholder {
+      color: var(--text-tertiary);
+      font-weight: 400;
+    }
+
+    @include mobile {
+      padding: 1rem 3.5rem 1rem 3.5rem;
+      font-size: 1rem;
+    }
+  }
+
+  .clearBtn {
+    position: absolute;
+    right: 1.25rem;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    border: none;
+    background: var(--error);
+    color: white;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all var(--transition-fast);
+    font-size: 1rem;
+    font-weight: 700;
+    box-shadow: 0 2px 8px rgba(239, 68, 68, 0.3);
+
+    &:hover {
+      background: var(--error-light);
+      transform: translateY(-50%) scale(1.1) rotate(90deg);
+      box-shadow: 0 4px 12px rgba(239, 68, 68, 0.4);
+    }
+
+    &:active {
+      transform: translateY(-50%) scale(0.95);
+    }
+  }
+}
+
+// Categorías con pills modernos
+.categoryFilter {
+  display: flex;
+  gap: 0.875rem;
+  flex-wrap: wrap;
+  justify-content: center;
+
+  @include mobile {
+    gap: 0.625rem;
+  }
+}
+
+.categoryBtn {
+  padding: 0.75rem 1.75rem;
+  border: 2px solid transparent;
+  background: var(--surface);
+  color: var(--text-secondary);
+  border-radius: var(--radius-full);
+  cursor: pointer;
+  transition: all var(--transition-base);
+  font-size: 1rem;
+  font-weight: 600;
+  white-space: nowrap;
+  position: relative;
+  overflow: hidden;
+
+  // Efecto de brillo en hover
+  &::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+    transition: left 0.5s;
+  }
+
+  &:hover {
+    border-color: var(--primary);
+    color: var(--primary);
+    background: rgba(var(--primary-rgb), 0.08);
+    transform: translateY(-3px);
+    box-shadow: 0 4px 12px rgba(var(--primary-rgb), 0.2);
+
+    &::before {
+      left: 100%;
+    }
+  }
+
+  &:active {
+    transform: translateY(-1px);
+  }
+
+  &.active {
+    background: linear-gradient(135deg, var(--primary), var(--primary-light));
+    color: white;
+    border-color: transparent;
+    box-shadow: 
+      0 4px 16px rgba(var(--primary-rgb), 0.35),
+      inset 0 1px 0 rgba(255, 255, 255, 0.2);
+    transform: translateY(-3px);
+
+    &::after {
+      content: '✓';
+      margin-left: 0.5rem;
+      font-size: 0.875rem;
+    }
+  }
+
+  @include mobile {
+    padding: 0.625rem 1.25rem;
+    font-size: 0.9rem;
+  }
+}
+
+// Grid de productos
+.productsGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 1.5rem;
+  margin-bottom: 2rem;
+
+  @include mobile {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1rem;
+  }
+}
+
+// Empty state
+.emptyState {
+  grid-column: 1 / -1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 4rem 2rem;
+  text-align: center;
+
+  .emptyIcon {
+    font-size: 4rem;
+    margin-bottom: 1.5rem;
+    opacity: 0.3;
+  }
+
+  h3 {
+    font-size: 1.5rem;
+    margin-bottom: 0.5rem;
+    color: var(--text-primary);
+  }
+
+  p {
+    color: var(--text-secondary);
+    margin-bottom: 1.5rem;
+    font-size: 1rem;
+  }
+
+  .resetBtn {
+    padding: 0.875rem 2rem;
+    background: var(--primary);
+    color: white;
+    border: none;
+    border-radius: var(--radius-full);
+    font-weight: 600;
+    cursor: pointer;
+    transition: all var(--transition-base);
+
+    &:hover {
+      background: var(--primary-dark);
+      transform: translateY(-2px);
+      box-shadow: 0 4px 12px rgba(var(--primary-rgb), 0.4);
+    }
+  }
+}
+
+// Stats
+.stats {
+  display: flex;
+  justify-content: center;
+  padding: 1.5rem 0;
+  color: var(--text-secondary);
+  font-size: 0.95rem;
+  border-top: 1px solid var(--border-color);
+
+  span {
+    font-weight: 500;
+  }
+}
+
+// Paginación
+.pagination {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 2rem 0 1rem;
+
+  .pageBtn {
+    min-width: 2.5rem;
+    height: 2.5rem;
+    padding: 0 0.75rem;
+    border: 2px solid var(--border-color);
+    border-radius: var(--radius-lg);
+    background: var(--card-bg);
+    color: var(--text-secondary);
+    font-size: 0.95rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all var(--transition-fast);
+
+    &:hover:not(:disabled) {
+      border-color: var(--primary);
+      color: var(--primary);
+      background: rgba(var(--primary-rgb), 0.08);
+    }
+
+    &.activePage {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: white;
+    }
+
+    &:disabled {
+      opacity: 0.35;
+      cursor: not-allowed;
+    }
+  }
+}
+
+// Grid legacy (mantener compatibilidad)
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 1.5rem;
+
+  @include mobile {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1rem;
+  }
+}

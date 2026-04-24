@@ -1,0 +1,156 @@
+@use '@/styles/mixins.scss' as *;
+
+.panel {
+  position: fixed;
+  right: 24px;
+  bottom: 24px;
+  width: 320px;
+  max-height: 80vh;
+  display: flex;
+  flex-direction: column;
+  background: var(--card-bg);
+  border-radius: var(--radius-lg);
+  padding: 1rem;
+  box-shadow: var(--shadow-2xl);
+  border: 1px solid var(--border-color);
+  z-index: var(--z-fixed);
+
+  @include mobile {
+    width: calc(100% - 32px);
+    right: 16px;
+    bottom: 16px;
+  }
+}
+
+.items {
+  overflow-y: auto;
+  flex: 1;
+  margin-bottom: 1rem;
+}
+
+.item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.75rem 0;
+  border-bottom: 1px solid var(--border-color);
+
+  h4 {
+    font-size: 0.875rem;
+    margin: 0 0 0.25rem 0;
+    color: var(--text-primary);
+  }
+
+  p {
+    margin: 0;
+    font-size: 0.875rem;
+    color: var(--text-secondary);
+  }
+}
+
+.controls {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+
+  button {
+    width: 28px;
+    height: 28px;
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--border-color);
+    background: var(--background);
+    color: var(--text-primary);
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all var(--transition-fast);
+
+    &:hover {
+      background: var(--surface);
+      border-color: var(--primary);
+    }
+  }
+
+  span {
+    min-width: 20px;
+    text-align: center;
+    font-size: 0.875rem;
+    color: var(--text-primary);
+  }
+}
+
+.remove {
+  background: none;
+  border: none;
+  cursor: pointer;
+  color: var(--text-tertiary);
+  padding: 0.25rem;
+  transition: color var(--transition-fast);
+
+  &:hover {
+    color: var(--error);
+  }
+}
+
+.footer {
+  margin-top: auto;
+  border-top: 1px solid var(--border-color);
+  padding-top: 1rem;
+
+  h3 {
+    margin: 0 0 0.75rem 0;
+    display: flex;
+    justify-content: space-between;
+    color: var(--text-primary);
+  }
+}
+
+.whatsapp {
+  width: 100%;
+  padding: 0.75rem;
+  border-radius: var(--radius-md);
+  border: none;
+  background-color: #25d366;
+  color: white;
+  font-weight: 600;
+  cursor: pointer;
+  margin-bottom: 0.5rem;
+  transition: all var(--transition-base);
+
+  &:hover {
+    opacity: 0.9;
+    transform: translateY(-2px);
+  }
+}
+
+.clear {
+  width: 100%;
+  padding: 0.625rem;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-color);
+  background: var(--surface);
+  cursor: pointer;
+  font-size: 0.875rem;
+  color: var(--text-secondary);
+  transition: all var(--transition-base);
+
+  &:hover {
+    background: var(--border-light);
+    color: var(--text-primary);
+  }
+}
+
+.empty {
+  position: fixed;
+  right: 24px;
+  bottom: 24px;
+  padding: 0.75rem;
+  background: var(--card-bg);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-lg);
+  border: 1px solid var(--border-color);
+  color: var(--text-secondary);
+  z-index: var(--z-fixed);
+}

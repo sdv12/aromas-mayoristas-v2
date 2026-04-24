@@ -1,0 +1,8 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(node -e \"console.log\\(require\\('crypto'\\).randomBytes\\(64\\).toString\\('hex'\\)\\)\")",
+      "Bash(ls \"c:/Users/u632425/Desktop/Proyectos propios/aromas-mayorista-v2/.env\"*)"
+    ]
+  }
+}
